@@ -252,6 +252,29 @@ LoadModule mpm_event_module modules/mod_mpm_event.so
 #LoadModule mpm_prefork_module modules/mod_mpm_prefork.so
 ~~~
 
+Find this block:
+
+~~~ apacheconf
+DocumentRoot '/srv/http'
+<Directory '/srv/http'>
+  Options Indexes FollowSymLinks
+  AllowOverride None
+  Require all granted
+</Directory>
+~~~
+
+Replace this line:
+
+~~~ apacheconf
+AllowOverride None
+~~~
+
+… with this:
+
+~~~ apacheconf
+AllowOverride All
+~~~
+
 To enable PHP, add these lines to `/etc/httpd/conf/httpd.conf`:
 
 Place this at the end of the `LoadModule` list:
@@ -259,6 +282,26 @@ Place this at the end of the `LoadModule` list:
 ~~~ apacheconf
 LoadModule php_module modules/libphp.so
 AddHandler php-script .php
+~~~
+
+Find this block:
+
+~~~ apacheconf
+<IfModule dir_module>
+  DirectoryIndex index.html
+</IfModule>
+~~~
+
+Replace this line:
+
+~~~ apacheconf
+DirectoryIndex index.html
+~~~
+
+… with this:
+
+~~~ apacheconf
+DirectoryIndex index.php index.html
 ~~~
 
 Place this at the end of the `Include` list:
